@@ -10,5 +10,3 @@ def menu_panduan() -> None:
     4. Tunggu hingga proses selesai dan hasil akan ditampilkan di layar.
     5. Jika ingin menyimpan hasil, pilih menu simpan dan tentukan lokasi penyimpanan.
     """)
-
-    #tulisan ini hanya untuk contoh, bisa diubah sesuai kebutuhan
