@@ -20,16 +20,21 @@ def menu_hasil_teks(teks: str) -> None:
     print(f'Hasil berhasil disimpan ke {path}')
 
 
-def menu_hasil_file(path: str) -> None:
+def menu_hasil_file(hasil: bytes) -> None:
     print('=' * 60)
     print('Hasil Enkripsi/Dekripsi File')
     print('=' * 60)
-    
-    try:
-        hasil = Path(path).read_text(encoding='utf-8')
-    except (OSError, UnicodeDecodeError) as error:
-        print(f'Gagal membaca hasil dari {path}: {error}')
+    print(f'Ukuran hasil: {len(hasil)} byte')
+
+    path = input('Simpan hasil ke file (kosongkan untuk melewati): ').strip()
+    if not path:
+        print('Penyimpanan hasil dilewati.')
         return
 
-    
-    print(hasil)
+    try:
+        Path(path).write_bytes(hasil)
+    except OSError as error:
+        print(f'Gagal menyimpan hasil: {error}')
+        return
+
+    print(f'Hasil berhasil disimpan ke {path}')
