@@ -1,6 +1,7 @@
 from os import urandom
-import base64
 from pathlib import Path
+from helper import tests
+import base64
 import sys
 
 parent_path = str(Path(__file__).resolve().parent.parent)
@@ -29,7 +30,7 @@ def text_encryption_test(text: str):
     finally:
         print()
 
-def binary_encryption_testt(data: bytes):
+def binary_encryption_test(data: bytes):
     iv = urandom(32)
 
     key = urandom(32)
@@ -95,18 +96,20 @@ def invalid_binary_encryption_test(data: bytes):
         print()
 
 if __name__ == "__main__":
-    text_encryption_test("Hello World!")
-    text_encryption_test("!@#$%^&*()")
-    text_encryption_test("abcdefghijklmnopqrstuvwxyz")
-    
-    binary_encryption_testt(b"Hello World!")
-    binary_encryption_testt(b"!@#$%^&*()")
-    binary_encryption_testt(b"abcdefghijklmnopqrstuvwxyz")
-    
-    invalid_encryption_test("Hello World!")
-    invalid_encryption_test("!@#$%^&*()")
-    invalid_encryption_test("abcdefghijklmnopqrstuvwxyz")
+    tests(
+        lambda: text_encryption_test("Hello World!"),
+        lambda: text_encryption_test("!@#$%^&*()"),
+        lambda: text_encryption_test("abcdefghijklmnopqrstuvwxyz"),
+        
+        lambda: binary_encryption_test(b"Hello World!"),
+        lambda: binary_encryption_test(b"!@#$%^&*()"),
+        lambda: binary_encryption_test(b"abcdefghijklmnopqrstuvwxyz"),
+        
+        lambda: invalid_encryption_test("Hello World!"),
+        lambda: invalid_encryption_test("!@#$%^&*()"),
+        lambda: invalid_encryption_test("abcdefghijklmnopqrstuvwxyz"),
 
-    invalid_binary_encryption_test(b"Hello World!")
-    invalid_binary_encryption_test(b"!@#$%^&*()")
-    invalid_binary_encryption_test(b"abcdefghijklmnopqrstuvwxyz")
+        lambda: invalid_binary_encryption_test(b"Hello World!"),
+        lambda: invalid_binary_encryption_test(b"!@#$%^&*()"),
+        lambda: invalid_binary_encryption_test(b"abcdefghijklmnopqrstuvwxyz"),
+    )
