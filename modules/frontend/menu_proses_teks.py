@@ -1,5 +1,7 @@
 from modules.frontend.tampilan import menu_header, GARIS
-
+from modules.frontend.menu_password import menu_password
+from modules.frontend.menu_kesalahan import menu_kesalahan
+from modules.backend.encryption_helper import encrypt_text_with_salt, decrypt_text_with_salt
 
 def minta_teks() -> str:
     while True:
@@ -29,18 +31,17 @@ def menu_proses_teks() -> None:
 
         teks = minta_teks()
 
-        # TODO: ganti dengan menu_password() dari teman
-        password = 'placeholder'
+        password = menu_password()
 
         if pilihan == '1':
-            # TODO: ganti dengan encrypt(...) dari teman
-            hasil = '[placeholder enkripsi] ' + teks
+            hasil = encrypt_text_with_salt(teks, password)
         else:
-            # TODO: ganti dengan decrypt(...) dari teman
-            hasil = '[placeholder dekripsi] ' + teks
+            hasil = decrypt_text_with_salt(teks, password)
 
-        # TODO: ganti dengan menu_hasil_teks(hasil) dari teman
-        print(GARIS)
-        print('Hasil:', hasil)
-        print(GARIS)
-        input('Tekan Enter untuk kembali...')
+        if hasil is not None:
+            print(GARIS)
+            print('Hasil:', hasil)
+            print(GARIS)
+            input('Tekan Enter untuk kembali...')
+        else:
+            menu_kesalahan("Password salah")
