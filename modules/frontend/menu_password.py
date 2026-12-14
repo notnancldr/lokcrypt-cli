@@ -19,5 +19,3 @@ def menu_password() -> str:
     print("\n=============================")
 
     return password
-menu_password()
-# RETURN PASSWORD JANGAN SAMPAI KETINGGALAN
