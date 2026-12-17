@@ -1,14 +1,53 @@
 from pathlib import Path
+from modules.backend.histori import simpan_histori
+
+def minta_path_penyimpanan(path_default: str | None = None) -> str | None:
+    """Minta path tujuan penyimpanan. Return None jika dilewati/dibatalkan."""
+    while True:
+        if path_default is None:
+            prompt = 'Simpan hasil ke file (kosongkan untuk melewati): '
+        else:
+            prompt = f'Simpan hasil ke (Enter = {path_default}, "-" = batal): '
+
+        path = input(prompt).strip().strip('"')
+
+        if path == '-':
+            return None
+        if path == '':
+            if path_default is None:
+                return None
+            path = path_default
+
+        tujuan = Path(path)
+        if tujuan.is_dir():
+            print('Path tersebut adalah folder, masukkan nama file lengkap.')
+            continue
+        if not tujuan.parent.exists():
+            print(f'Folder tujuan tidak ditemukan: {tujuan.parent}')
+            continue
+        if tujuan.exists():
+            jawaban = input(f'File "{tujuan}" sudah ada. Timpa? (y/n): ').strip().lower()
+            if jawaban not in ['y', 'ya']:
+                continue
+
+        return str(tujuan)
 
 
-def menu_hasil_teks(teks: str) -> None:
+def menu_hasil_teks(teks: str, proses: str) -> None:
     print('=' * 60)
     print('Hasil Enkripsi/Dekripsi Teks')
     print('=' * 60)
     print(teks)
 
-    path = input('Simpan hasil ke file (kosongkan untuk melewati): ').strip()
-    if not path:
+    path = minta_path_penyimpanan()
+
+    simpan_histori(
+        tipe="teks",
+        proses=proses,
+        nama_file=Path(path).name if path is not None else None
+    )
+
+    if path is None:
         return
 
     try:
@@ -20,7 +59,7 @@ def menu_hasil_teks(teks: str) -> None:
     print(f'Hasil berhasil disimpan ke {path}')
 
 
-def menu_hasil_file(path: str) -> None:
+def menu_hasil_file(path: str, proses: str) -> None:
     print('=' * 60)
     print('Hasil Enkripsi/Dekripsi File')
     print('=' * 60)
@@ -31,5 +70,10 @@ def menu_hasil_file(path: str) -> None:
         print(f'Gagal membaca hasil dari {path}: {error}')
         return
 
+    simpan_histori(
+        tipe="file",
+        proses=proses,
+        nama_file=Path(path).name
+    )
     
     print(hasil)

@@ -43,5 +43,7 @@ def menu_proses_teks() -> None:
             print('Hasil:', hasil)
             print(GARIS)
             input('Tekan Enter untuk kembali...')
-        else:
-            menu_kesalahan("Password salah")
+            continue
+
+        menu_hasil_teks(hasil, "enkripsi" if pilihan == "1" else "dekripsi")
+        input('Tekan Enter untuk kembali...')
