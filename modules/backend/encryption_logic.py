@@ -94,9 +94,6 @@ def decrypt_text(key: bytes, encrypted_text: str) -> str | None:
         `str`: Hasil dekripsi jika hasil valid.
         `None`: Jika hasil tidak valid.
     """
-
-    encrypted_bytes = base64.b64decode(encrypted_text)
-def decrypt_text(key: bytes, encrypted_text: str) -> str:
     encrypted_bytes = base64_decode(encrypted_text)
     decrypted_bytes = decrypt(key, encrypted_bytes)
     try:
