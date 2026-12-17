@@ -6,6 +6,7 @@ from modules.backend.sorting import (
     sort_by_file_type,
     sort_by_process,
 )
+from modules.backend.search_logic import search_by_name
 
 KOLOM = [
     ("No", 4),
@@ -59,6 +60,7 @@ def tampilkan_tabel(data: list[dict]) -> None:
 
 def menu_riwayat() -> None:
     urutan = "Terbaru"
+    filter_nama: str | None = None
     while True:
         data = baca_histori()
 
@@ -75,7 +77,11 @@ def menu_riwayat() -> None:
         elif urutan == "Proses Z-A":
             data = sort_by_process(data, "desc")
 
-        print(f"\n=== HISTORI (urutan: {urutan}) ===")
+        if filter_nama is not None:
+            data = search_by_name(data, filter_nama)
+            print(f"\n=== HISTORI (urutan: {urutan}, nama: {filter_nama}) ===")
+        else:
+            print(f"\n=== HISTORI (urutan: {urutan}) ===")
         tampilkan_tabel(data)
 
         print("\nUrutkan berdasarkan:")
@@ -85,6 +91,7 @@ def menu_riwayat() -> None:
         print("4. Tipe Z-A")
         print("5. Proses A-Z")
         print("6. Proses Z-A")
+        print("7. Cari berdasarkan nama file")
         print("0. Kembali")
 
         pilihan = input("Pilih: ").strip()
@@ -100,6 +107,11 @@ def menu_riwayat() -> None:
             urutan = "Proses A-Z"
         elif pilihan == "6":
             urutan = "Proses Z-A"
+        elif pilihan == "7":
+            nama = input(
+                "Nama file yang dicari (kosong untuk hapus pencarian): "
+            ).strip()
+            filter_nama = nama or None
         elif pilihan == "0":
             break
         else:
