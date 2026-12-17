@@ -2,14 +2,15 @@ import csv
 from datetime import datetime
 from pathlib import Path
 
-FILE_HISTORI = Path("histori.csv")
+from modules.backend.histori import FILE_HISTORI
 
 
 def baca_histori() -> list[dict[str, str]]:
-    if not FILE_HISTORI.is_file():
+    path = Path(FILE_HISTORI)
+    if not path.is_file():
         return []
 
-    with FILE_HISTORI.open("r", newline="", encoding="utf-8") as file:
+    with path.open("r", newline="", encoding="utf-8") as file:
         return list(csv.DictReader(file))
 
 
