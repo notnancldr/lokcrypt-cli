@@ -1,7 +1,8 @@
-from modules.frontend.tampilan import menu_header, GARIS
-from modules.frontend.menu_password import menu_password
+from modules.backend.encryption_logic import decrypt_text, derive_key, encrypt_text
 from modules.frontend.menu_kesalahan import menu_kesalahan
-from modules.backend.encryption_helper import encrypt_text_with_salt, decrypt_text_with_salt
+from modules.frontend.menu_password import menu_password
+from modules.frontend.menu_penyajian import menu_hasil_teks
+from modules.frontend.tampilan import GARIS, menu_header
 
 def minta_teks() -> str:
     while True:
@@ -30,18 +31,27 @@ def menu_proses_teks() -> None:
             break
 
         teks = minta_teks()
-
         password = menu_password()
 
-        if pilihan == '1':
-            hasil = encrypt_text_with_salt(teks, password)
-        else:
-            hasil = decrypt_text_with_salt(teks, password)
+        if password == '':
+            menu_kesalahan('Password tidak boleh kosong!')
+            input('Tekan Enter untuk kembali...')
+            continue
 
-        if hasil is not None:
-            print(GARIS)
-            print('Hasil:', hasil)
-            print(GARIS)
+        key = derive_key(password)
+
+        try:
+            if pilihan == '1':
+                hasil = encrypt_text(key, teks)
+            else:
+                hasil = decrypt_text(key, teks)
+                if hasil is None:
+                    raise ValueError
+        except (ValueError, UnicodeDecodeError) as error:
+            menu_kesalahan(
+                'Gagal memproses teks. Pastikan password dan format data benar. '
+                f'({error})'
+            )
             input('Tekan Enter untuk kembali...')
             continue
 
