@@ -65,7 +65,7 @@ def menu_proses_file() -> None:
             break
 
         path = minta_path('Masukkan path file: ')
-        password = menu_password()
+        password = menu_password(pilihan == '1')
 
         if password == '':
             menu_kesalahan('Password tidak boleh kosong!')
