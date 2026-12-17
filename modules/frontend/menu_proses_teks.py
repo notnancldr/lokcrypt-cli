@@ -32,7 +32,7 @@ def menu_proses_teks() -> None:
             break
 
         teks = minta_teks()
-        password = menu_password()
+        password = menu_password(pilihan == '1')
 
         if password == '':
             menu_kesalahan('Password tidak boleh kosong!')
