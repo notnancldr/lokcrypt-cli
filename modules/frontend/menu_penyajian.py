@@ -42,7 +42,7 @@ def menu_hasil_teks(teks: str, proses: str) -> None:
 
     path = minta_path_penyimpanan()
     simpan_histori(
-        tipe="file",
+        tipe="teks",
         proses=proses,
         nama_file=Path(path).name if path is not None else None
     )
