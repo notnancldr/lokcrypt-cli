@@ -1,5 +1,5 @@
 from pathlib import Path
-
+from modules.backend.histori import simpan_histori
 
 def minta_path_penyimpanan(path_default: str | None = None) -> str | None:
     """Minta path tujuan penyimpanan. Return None jika dilewati/dibatalkan."""
@@ -33,13 +33,19 @@ def minta_path_penyimpanan(path_default: str | None = None) -> str | None:
         return str(tujuan)
 
 
-def menu_hasil_teks(teks: str) -> None:
+
+def menu_hasil_teks(teks: str, proses: str) -> None:
     print('=' * 60)
     print('Hasil Enkripsi/Dekripsi Teks')
     print('=' * 60)
     print(teks)
 
     path = minta_path_penyimpanan()
+    simpan_histori(
+        tipe="file",
+        proses=proses,
+        nama_file=Path(path).name if path is not None else None
+    )
     if path is None:
         return
 
@@ -52,7 +58,7 @@ def menu_hasil_teks(teks: str) -> None:
     print(f'Hasil berhasil disimpan ke {path}')
 
 
-def menu_hasil_file(path: str) -> None:
+def menu_hasil_file(path: str, proses: str) -> None:
     print('=' * 60)
     print('Hasil Enkripsi/Dekripsi File')
     print('=' * 60)
@@ -64,5 +70,10 @@ def menu_hasil_file(path: str) -> None:
         print(f'File hasil tetap tersimpan di {path}')
         return
 
+    simpan_histori(
+        tipe="file",
+        proses=proses,
+        nama_file=Path(path).name
+    )
     
     print(hasil)

@@ -108,6 +108,6 @@ def menu_proses_file() -> None:
         print(GARIS)
 
         if pilihan == '2':
-            menu_hasil_file(path_hasil)
+            menu_hasil_file(path_hasil, "enkripsi" if pilihan == "1" else "dekripsi")
 
         input('Tekan Enter untuk kembali...')

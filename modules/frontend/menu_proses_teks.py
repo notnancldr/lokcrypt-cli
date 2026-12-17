@@ -4,7 +4,6 @@ from modules.frontend.menu_password import menu_password
 from modules.frontend.menu_penyajian import menu_hasil_teks
 from modules.frontend.tampilan import GARIS, menu_header
 
-
 def minta_teks() -> str:
     while True:
         teks = input('Masukkan teks: ')
@@ -46,6 +45,8 @@ def menu_proses_teks() -> None:
                 hasil = encrypt_text(key, teks)
             else:
                 hasil = decrypt_text(key, teks)
+                if hasil is None:
+                    raise ValueError
         except (ValueError, UnicodeDecodeError) as error:
             menu_kesalahan(
                 'Gagal memproses teks. Pastikan password dan format data benar. '
@@ -54,5 +55,5 @@ def menu_proses_teks() -> None:
             input('Tekan Enter untuk kembali...')
             continue
 
-        menu_hasil_teks(hasil)
+        menu_hasil_teks(hasil, "enkripsi" if pilihan == "1" else "dekripsi")
         input('Tekan Enter untuk kembali...')
